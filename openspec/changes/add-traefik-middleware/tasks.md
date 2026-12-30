@@ -60,6 +60,7 @@
 
 ## 5. Upstream coordination
 
-- [ ] 5.1 Open a short issue (English) asking whether the maintainer wants the
+- [x] 5.1 Open a short issue (English) asking whether the maintainer wants the
       middleware; link the fork branch and the OpenSpec tree; note that the plugin
       is AI-authored and that no PR is sent before a decision.
+      Issue: https://github.com/iam1980/agent-trap/issues/1
