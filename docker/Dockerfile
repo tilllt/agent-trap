@@ -20,7 +20,7 @@ COPY packages/server packages/server
 RUN pnpm --filter agent-trap run bundle \
  && mkdir -p /out/data
 
-FROM gcr.io/distroless/nodejs22-debian12:nonroot
+FROM gcr.io/distroless/nodejs22-debian13:nonroot
 LABEL org.opencontainers.image.title="agent-trap" \
       org.opencontainers.image.description="Deception kit that detects, fingerprints and slows down autonomous AI-agent attackers" \
       org.opencontainers.image.licenses="Apache-2.0"
