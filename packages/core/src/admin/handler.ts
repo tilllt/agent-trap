@@ -15,10 +15,12 @@
  *   GET  <base>/api/sessions/:id        full record + issued canaries (?requestsAfter=n: only newer requests)
  *   GET  <base>/api/changes?after=&limit=&wait=   change feed for the optional fleet hub
  *   GET  <base>/api/health              version, uptime, storage, disk
+ *   GET  <base>/api/trap-paths          effective trap patterns + combined regex + mounts (for proxies)
  *   GET  <base>/canary/check?token=...  or POST any text to scan
  *   GET  <base>/robots.txt-lines
  */
 import type { AgentTrap } from '../engine.js';
+import { combinedRegexSource } from '../routes.js';
 import { VERSION } from '../version.js';
 import { DASHBOARD_HEADERS, dashboardAsset } from './assets.js';
 import type { Metrics } from './metrics.js';
@@ -204,6 +206,17 @@ export function createAdminHandler(trap: AgentTrap, opts: AdminHandlerOptions = 
           .filter((s) => (s.category ?? 'unclassified') === category)
           .slice(offset, offset + limit),
       );
+    }
+    if (path === '/api/trap-paths') {
+      // The effective set: defaults + includes − excludes − paths the app answered
+      // during the probe. A reverse proxy can match the same paths without drift.
+      return respond(200, {
+        patterns: trap.trapPatterns,
+        regex: combinedRegexSource(trap.trapPatterns),
+        caseInsensitive: true,
+        count: trap.trapPatterns.length,
+        mounts: trap.config.paths.mounts,
+      });
     }
     if (path === '/api/health') {
       const storage = trap.storage;
